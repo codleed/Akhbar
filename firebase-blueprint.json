@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Cloud-synced reading preferences and non-PII display profile for an authenticated Akhbar user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional display name (up to 80 chars)."
+        },
+        "appLanguage": {
+          "type": "string",
+          "enum": ["ENGLISH", "URDU"],
+          "description": "Preferred app UI language."
+        },
+        "readingPreset": {
+          "type": "string",
+          "enum": ["STANDARD", "LARGE_PRINT", "HIGH_CONTRAST"],
+          "description": "Preferred accessibility reading preset."
+        },
+        "darkMode": {
+          "type": "boolean",
+          "description": "Whether OLED dark mode is enabled."
+        },
+        "defaultReaderTheme": {
+          "type": "string",
+          "enum": ["LIGHT", "SEPIA", "OLED_DARK", "SCAN_TINT"],
+          "description": "Default paper theme inside the PDF reader."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "appLanguage", "readingPreset", "darkMode", "defaultReaderTheme", "createdAt", "updatedAt"]
+    },
+    "StarredEdition": {
+      "title": "StarredEdition",
+      "description": "Cloud-synced starred Daily Jang (Quetta) edition and reading progress.",
+      "type": "object",
+      "properties": {
+        "editionDate": {
+          "type": "string",
+          "description": "Canonical YYYY-MM-DD edition date key (matches document ID)."
+        },
+        "displayDate": {
+          "type": "string",
+          "description": "DD-MM-YYYY date string used in Jang URLs."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the edition (1..160 chars)."
+        },
+        "lastPage": {
+          "type": "integer",
+          "description": "Last read 0-indexed page number."
+        },
+        "pageCount": {
+          "type": "integer",
+          "description": "Total page count."
+        },
+        "starred": {
+          "type": "boolean",
+          "description": "Whether the edition is starred/pinned by the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["editionDate", "displayDate", "title", "lastPage", "pageCount", "starred", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Cloud-synced PDF page bookmark scoped to the authenticated user.",
+      "type": "object",
+      "properties": {
+        "docKey": {
+          "type": "string",
+          "description": "Stable document identifier (e.g. epaper_2026-12-26)."
+        },
+        "pageNumber": {
+          "type": "integer",
+          "description": "0-indexed bookmarked page number."
+        },
+        "label": {
+          "type": "string",
+          "description": "Short bookmark label (1..120 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["docKey", "pageNumber", "label", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user cloud preferences and non-PII display profile."
+    },
+    "/users/{userId}/starredEditions/{editionDate}": {
+      "schema": { "$ref": "#/entities/StarredEdition" },
+      "description": "Starred e-paper editions and reading progress for the user."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Saved PDF page bookmarks for the user."
+    }
+  }
+}

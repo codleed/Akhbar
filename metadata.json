@@ -1,0 +1,6 @@
+{
+  "name": "Akhbar",
+  "description": "Native tile-rendered PDF viewer with RTL support, annotations, and Daily Jang Quetta e-paper reader workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

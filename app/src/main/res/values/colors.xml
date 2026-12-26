@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vellum_bg">#FFFBF7F1</color>
+    <color name="press_crimson">#FF88161E</color>
+    <color name="cedar_emerald">#FF1E4D45</color>
+    <color name="brass_ochre">#FFB5651D</color>
+    <color name="ink_black">#FF1B1917</color>
+    <color name="oled_black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
